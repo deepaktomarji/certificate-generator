@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Wallet - Plant Trees, Earn Crypto</title>
+    
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --primary-dark: #00cc6a;
+            --secondary: #00d4ff;
+            --accent: #ff6b6b;
+            --dark: #0a0a0f;
+            --dark-light: #12121a;
+            --dark-lighter: #1e1e2e;
+            --light: #ffffff;
+            --gray: #8892b0;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            margin-bottom: 40px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 32px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 100px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--dark);
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+            min-height: 70vh;
+        }
+
+        .hero-content {
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--glass);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+
+        .hero .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--primary) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 500px;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+
+        .stats {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        .hero-ring {
+            position: absolute;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .ring-1 {
+            width: 100%;
+            height: 100%;
+            animation-duration: 30s;
+        }
+
+        .ring-2 {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            animation-direction: reverse;
+            animation-duration: 25s;
+        }
+
+        .ring-3 {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-color: rgba(0, 212, 255, 0.2);
+            animation-duration: 20s;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .floating-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .float-icon {
+            position: absolute;
+            font-size: 24px;
+            color: var(--primary);
+            opacity: 0.6;
+            animation: floatIcon 6s ease-in-out infinite;
+        }
+
+        .float-icon:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+        .float-icon:nth-child(2) { top: 30%; right: 10%; animation-delay: 1s; }
+        .float-icon:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 2s; }
+        .float-icon:nth-child(4) { bottom: 30%; right: 20%; animation-delay: 3s; }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Dashboard Cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 24px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 136, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+</style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loadingText">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Carbon<span style="color: var(--primary);">Wallet</span></span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#plant">Plant</a>
+                <a href="#leaderboard">Rankings</a>
+                <a href="#activity">Activity</a>
+            </div>
+            
+            <button class="btn btn-primary btn-glow" id="connectWalletBtn" onclick="connectWallet()">
+                <i class="fas fa-wallet"></i>
+                Connect Wallet
+            </button>
+            
+            <div class="wallet-info" id="walletInfo" style="display: none;">
+                <div class="pulse-dot"></div>
+                <span id="walletAddress"></span>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    New: Earn 2x rewards this week!
+                </div>
+                
+                <h1>
+                    Plant Trees,<br>
+                    <span class="gradient-text">Earn Crypto</span>
+                </h1>
+                
+                <p>Join the revolution of eco-warriors planting real trees and earning GreenTokens. Every verified tree = 10 GRN tokens + NFT badge.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="heroTrees">12,345</div>
+                        <div class="stat-label">Trees Planted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="heroPlanters">5,678</div>
+                        <div class="stat-label">Planters</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="heroCO2">247</div>
+                        <div class="stat-label">Tons CO₂</div>
+                    </div>
+                </div>
+                
+                <div class="hero-actions">
+                    <a href="#plant" class="btn btn-primary btn-glow">
+                        <i class="fas fa-seedling"></i>
+                        Start Planting
+                    </a>
+                    <button class="btn btn-outline" type="button">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <div class="hero-ring ring-1"></div>
+                    <div class="hero-ring ring-2"></div>
+                    <div class="hero-ring ring-3"></div>
+                    <div class="floating-icons">
+                        <i class="fas fa-tree float-icon"></i>
+                        <i class="fas fa-leaf float-icon"></i>
+                        <i class="fas fa-seedling float-icon"></i>
+                        <i class="fas fa-globe float-icon"></i>
+                    </div>
+                    <svg viewBox="0 0 200 200" style="width: 100%; height: 100%;">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:var(--primary);stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:var(--secondary);stop-opacity:0.8" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#grad1)" stroke-width="0.5" opacity="0.3"/>
+                        <circle cx="100" cy="100" r="60" fill="none" stroke="url(#grad1)" stroke-width="0.5" opacity="0.5"/>
+                        <circle cx="100" cy="100" r="40" fill="none" stroke="url(#grad1)" stroke-width="1" opacity="0.8"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <h3 id="totalTrees">12,345</h3>
+                <p>Total Trees</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +12% this week
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3 id="totalTokens">123.4K</h3>
+                <p>Tokens Minted</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +8% this week
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 id="totalUsers">5,678</h3>
+                <p>Active Planters</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +24% this week
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 id="totalCO2">247</h3>
+                <p>Tons CO₂ Offset</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +15% this week
+                </div>
+            </div>
+        </div>
+
+        <!-- Plant Section -->
+        <div class="plant-section" id="plant">
+            <!-- Plant Form -->
+            <div class="glass-card plant-form">
+                <h2>
+                    <i class="fas fa-seedling" style="color: var(--primary);"></i>
+                    Plant a Tree
+                </h2>
+                
+                <!-- Balance Card -->
+                <div class="balance-card" id="userBalanceCard" style="display: none;">
+                    <div class="balance-info">
+                        <div class="balance-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 4px;">Your Balance</div>
+                            <div class="balance-amount">
+                                <span id="userBalance">0</span> GRN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="badges" id="userBadges">
+                        <span class="badge gold">🌟 Early Adopter</span>
+                    </div>
+                </div>
+                
+                <form id="plantTreeForm">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-tree"></i>
+                            Tree Species
+                        </label>
+                        <select id="treeSpecies" required>
+                            <option value="">Select species</option>
+                            <option value="Oak">🌳 Oak - High CO₂ absorption</option>
+                            <option value="Maple">🍁 Maple - Fast growing</option>
+                            <option value="Pine">🌲 Pine - Year-round green</option>
+                            <option value="Birch">🌿 Birch - Urban friendly</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            Location
+                        </label>
+                        <input type="text" id="treeLocation" placeholder="City, Country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-satellite"></i>
+                            GPS Coordinates
+                        </label>
+                        <div class="input-group">
+                            <input type="text" id="gpsCoordinates" placeholder="Auto-detect" readonly>
+                            <button type="button" class="btn btn-outline" onclick="getLocation()">
+                                <i class="fas fa-location-dot"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-camera"></i>
+                            Photo Evidence
+                        </label>
+                        <div class="file-upload" onclick="document.getElementById('photo').click()">
+                            <input type="file" id="photo" accept="image/*" capture="environment" onchange="previewFile(this)" required>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drop photo here or click to upload</p>
+                            <img class="preview-image" id="preview" alt="Preview">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-pen"></i>
+                            Notes (Optional)
+                        </label>
+                        <textarea id="notes" rows="3" placeholder="Tell us about your tree planting experience..."></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-glow" style="width: 100%;" onclick="submitPlanting()">
+                        <i class="fas fa-check"></i>
+                        Submit & Earn 10 GRN
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Leaderboard -->
+            <div class="glass-card leaderboard" id="leaderboard">
+                <div class="leaderboard-header">
+                    <h2>
+                        <i class="fas fa-trophy" style="color: gold;"></i>
+                        Top Planters
+                    </h2>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterLeaderboard('all', event)">All Time</button>
+                        <button class="filter-btn" onclick="filterLeaderboard('month', event)">Month</button>
+                        <button class="filter-btn" onclick="filterLeaderboard('week', event)">Week</button>
+                    </div>
+                </div>
+                
+                <div class="podium">
+                    <div class="podium-item">
+                        <div class="podium-avatar podium-2"></div>
+                        <div class="podium-rank">2</div>
+                        <div class="podium-name">EcoWarrior</div>
+                        <div class="podium-score">1,234 🌳</div>
+                    </div>
+                    <div class="podium-item">
+                        <div class="podium-avatar podium-1"></div>
+                        <div class="podium-rank">1</div>
+                        <i class="fas fa-crown crown"></i>
+                        <div class="podium-name">TreeHugger</div>
+                        <div class="podium-score">2,345 🌳</div>
+                    </div>
+                    <div class="podium-item">
+                        <div class="podium-avatar podium-3"></div>
+                        <div class="podium-rank">3</div>
+                        <div class="podium-name">GreenThumb</div>
+                        <div class="podium-score">987 🌳</div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Planter</th>
+                                <th>Trees</th>
+                                <th>Earned</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="rank-number">#4</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">F</div>
+                                        ForestFan
+                                    </div>
+                                </td>
+                                <td>856</td>
+                                <td style="color: var(--primary); font-weight: 600;">8,560 GRN</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-number">#5</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">N</div>
+                                        NatureLover
+                                    </div>
+                                </td>
+                                <td>743</td>
+                                <td style="color: var(--primary); font-weight: 600;">7,430 GRN</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-number">#6</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">E</div>
+                                        EarthKeeper
+                                    </div>
+                                </td>
+                                <td>692</td>
+                                <td style="color: var(--primary); font-weight: 600;">6,920 GRN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="activity-feed" id="activity">
+            <h2>
+                <i class="fas fa-history"></i>
+                Live Activity
+            </h2>
+            
+            <div class="activity-grid" id="activityContainer">
+                <!-- sample items preserved -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-section">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <i class="fas fa-leaf"></i>
+                    <span>CarbonWallet</span>
+                </div>
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 20px;">
+                    Making the world greener through blockchain technology. Every tree planted is verified, tracked, and rewarded.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#plant">Plant Tree</a>
+                <a href="#leaderboard">Rankings</a>
+                <a href="#activity">Activity</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#">Documentation</a>
+                <a href="#">Whitepaper</a>
+                <a href="#">Smart Contract</a>
+                <a href="#">FAQ</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact</a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Carbon Wallet. Built with 💚 on BNB Chain.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // State
+        let userAccount = null;
+        let isConnected = false;
+
+        // Toast
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icons = {
+                success: '<i class="fas fa-check-circle" style="color: var(--primary); font-size: 20px;"></i>',
+                error: '<i class="fas fa-exclamation-circle" style="color: var(--accent); font-size: 20px;"></i>',
+                info: '<i class="fas fa-info-circle" style="color: var(--secondary); font-size: 20px;"></i>',
+                warning: '<i class="fas fa-exclamation-triangle" style="color: #f59e0b; font-size: 20px;"></i>'
+            };
+            const iconHTML = icons[type] || icons.info;
+            
+            toast.innerHTML = `\n                ${iconHTML}\n                <div style="flex: 1; font-size: 14px;">${message}</div>\n                <div class="toast-close"><i class="fas fa-times"></i></div>\n            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+            
+            // Click to remove
+            const close = toast.querySelector('.toast-close');
+            if (close) close.addEventListener('click', () => {
+                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            });
+        }
+
+        // Loading
+        function showLoading(message) {
+            const el = document.getElementById('loadingText');
+            if (el) el.textContent = message;
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) overlay.style.display = 'flex';
+        }
+
+        function hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) overlay.style.display = 'none';
+        }
+
+        // Wallet
+        async function connectWallet() {
+            if (typeof window.ethereum === 'undefined') {
+                showToast('Please install MetaMask to continue', 'error');
+                window.open('https://metamask.io/download/', '_blank');
+                return;
+            }
+
+            try {
+                showLoading('Connecting to wallet...');
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                if (!accounts || accounts.length === 0) throw new Error('No accounts returned');
+                userAccount = accounts[0];
+                isConnected = true;
+                
+                const connectBtn = document.getElementById('connectWalletBtn');
+                if (connectBtn) connectBtn.style.display = 'none';
+                const wInfo = document.getElementById('walletInfo');
+                if (wInfo) wInfo.style.display = 'flex';
+                const addrEl = document.getElementById('walletAddress');
+                if (addrEl) {
+                    const short = (userAccount && userAccount.length) ? (userAccount.substring(0, 6) + '...' + userAccount.substring(userAccount.length - 4)) : userAccount;
+                    addrEl.textContent = short;
+                }
+                const balCard = document.getElementById('userBalanceCard');
+                if (balCard) balCard.style.display = 'flex';
+                
+                // Simulate balance fetch
+                setTimeout(() => {
+                    const bal = document.getElementById('userBalance');
+                    if (bal) bal.textContent = '1,250';
+                }, 1000);
+                
+                hideLoading();
+                showToast('Wallet connected successfully!', 'success');
+            } catch (error) {
+                hideLoading();
+                showToast('Failed to connect wallet: ' + (error && error.message ? error.message : ''), 'error');
+            }
+        }
+
+        // Location
+        function getLocation() {
+            if (!navigator.geolocation) {
+                showToast('Geolocation is not supported by your browser', 'error');
+                return;
+            }
+
+            showLoading('Getting your location...');
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(6);
+                    const lng = position.coords.longitude.toFixed(6);
+                    const el = document.getElementById('gpsCoordinates');
+                    if (el) el.value = `${lat}, ${lng}`;
+                    hideLoading();
+                    showToast('Location captured successfully!', 'success');
+                },
+                () => {
+                    hideLoading();
+                    showToast('Unable to retrieve your location', 'error');
+                }
+            );
+        }
+
+        // File Preview
+        function previewFile(input) {
+            const preview = document.getElementById('preview');
+            const uploadText = input.parentElement ? input.parentElement.querySelector('p') : null;
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    if (preview) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    }
+                    if (uploadText) uploadText.textContent = 'Photo uploaded successfully!';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Submit Planting
+        function submitPlanting() {
+            if (!isConnected) {
+                showToast('Please connect your wallet first', 'error');
+                const btn = document.getElementById('connectWalletBtn');
+                if (btn) btn.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+
+            const species = document.getElementById('treeSpecies').value;
+            const location = document.getElementById('treeLocation').value;
+            const photoInput = document.getElementById('photo');
+            const photo = photoInput && photoInput.files ? photoInput.files[0] : null;
+
+            if (!species || !location || !photo) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+
+            showLoading('Verifying and minting tokens...');
+            
+            setTimeout(() => {
+                hideLoading();
+                showToast('🌳 Tree planted successfully! +10 GRN added to your wallet', 'success');
+                
+                // Reset form
+                const form = document.getElementById('plantTreeForm');
+                if (form) form.reset();
+                const prev = document.getElementById('preview');
+                if (prev) prev.style.display = 'none';
+                const uploadP = document.querySelector('.file-upload p');
+                if (uploadP) uploadP.textContent = 'Drop photo here or click to upload';
+                
+                // Update balance animation
+                const balanceEl = document.getElementById('userBalance');
+                if (balanceEl) {
+                    const currentBalance = parseInt(balanceEl.textContent.replace(/,/g, ''), 10) || 0;
+                    balanceEl.textContent = (currentBalance + 10).toLocaleString();
+                }
+                
+                // Add to activity feed
+                addActivityItem(species, location);
+            }, 2500);
+        }
+
+        // Add activity item
+        function addActivityItem(species, location) {
+            const container = document.getElementById('activityContainer');
+            if (!container) return;
+            const newItem = document.createElement('div');
+            newItem.className = 'activity-item';
+            newItem.style.animation = 'slideIn 0.5s ease-out';
+            newItem.innerHTML = `
+                <div class="activity-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="activity-title">${species} planted in ${location}</div>
+                    <div class="activity-meta">
+                        <span><i class="fas fa-user"></i> You</span>
+                        <span><i class="fas fa-clock"></i> Just now</span>
+                    </div>
+                </div>
+                <div class="activity-reward">+10 GRN</div>
+            `;
+            
+            container.insertBefore(newItem, container.firstChild);
+            
+            // Remove last item if more than 6
+            if (container.children.length > 6) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        // Leaderboard Filter
+        function filterLeaderboard(period, ev) {
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            if (ev && ev.currentTarget) ev.currentTarget.classList.add('active');
+
+            // Animate podium
+            const podium = document.querySelector('.podium');
+            if (podium) {
+                podium.style.transform = 'scale(0.95)';
+                podium.style.opacity = '0.7';
+                setTimeout(() => {
+                    podium.style.transform = 'scale(1)';
+                    podium.style.opacity = '1';
+                }, 200);
+            }
+            
+            showToast(`Showing ${period === 'all' ? 'all time' : period} rankings`, 'info');
+        }
+
+        // Scroll
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Back to Top Button
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backToTop');
+            if (!btn) return;
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        });
+
+        // Counter animation
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            if (!obj) return;
+            const range = end - start;
+            if (range === 0) { obj.innerHTML = end.toLocaleString(); return; }
+            const minTimer = 50;
+            let stepTime = Math.abs(Math.floor(duration / Math.abs(range)));
+            stepTime = Math.max(stepTime, minTimer);
+            let startTime = new Date().getTime();
+            let endTime = startTime + duration;
+            let timer;
+            
+            function run() {
+                let now = new Date().getTime();
+                let remaining = Math.max((endTime - now) / duration, 0);
+                let value = Math.round(end - (remaining * range));
+                obj.innerHTML = value.toLocaleString();
+                if (value == end) {
+                    clearInterval(timer);
+                }
+            }
+            
+            timer = setInterval(run, stepTime);
+            run();
+        }
+
+        // Animate stats on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                animateValue('heroTrees', 0, 12345, 2000);
+                animateValue('heroPlanters', 0, 5678, 2000);
+                animateValue('heroCO2', 0, 247, 2000);
+            }, 500);
+        });
+
+        // Accounts changed handling
+        if (typeof window.ethereum !== 'undefined' && window.ethereum.on) {
+            window.ethereum.on('accountsChanged', (accounts) => {
+                if (!accounts || accounts.length === 0) {
+                    isConnected = false;
+                    userAccount = null;
+                    const connectBtn = document.getElementById('connectWalletBtn');
+                    if (connectBtn) connectBtn.style.display = 'inline-flex';
+                    const wInfo = document.getElementById('walletInfo');
+                    if (wInfo) wInfo.style.display = 'none';
+                    const balCard = document.getElementById('userBalanceCard');
+                    if (balCard) balCard.style.display = 'none';
+                    showToast('Wallet disconnected', 'warning');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

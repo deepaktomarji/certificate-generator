@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Wallet - Plant Trees, Earn Crypto</title>
+    
+    <!-- Web3.js -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+    
+<base target="_blank">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loadingText">Processing...</div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Carbon<span style="color: var(--primary);">Wallet</span></span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#plant">Plant</a>
+                <a href="#leaderboard">Rankings</a>
+                <a href="#activity">Activity</a>
+            </div>
+            
+            <button class="btn btn-primary btn-glow" id="connectWalletBtn" onclick="connectWallet()">
+                <i class="fas fa-wallet"></i>
+                Connect Wallet
+            </button>
+            
+            <div class="wallet-info" id="walletInfo" style="display: none;">
+                <div class="pulse-dot"></div>
+                <span id="walletAddress"></span>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    New: Earn 2x rewards this week!
+                </div>
+                
+                <h1>
+                    Plant Trees,<br>
+                    <span class="gradient-text">Earn Crypto</span>
+                </h1>
+                
+                <p>Join the revolution of eco-warriors planting real trees and earning GreenTokens. Every verified tree = 10 GRN tokens + NFT badge.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="heroTrees">12,345</div>
+                        <div class="stat-label">Trees Planted</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="heroPlanters">5,678</div>
+                        <div class="stat-label">Planters</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="heroCO2">247</div>
+                        <div class="stat-label">Tons CO₂</div>
+                    </div>
+                </div>
+                
+                <div class="hero-actions">
+                    <a href="#plant" class="btn btn-primary btn-glow">
+                        <i class="fas fa-seedling"></i>
+                        Start Planting
+                    </a>
+                    <button class="btn btn-outline" type="button">
+                        <i class="fas fa-play"></i>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <div class="hero-ring ring-1"></div>
+                    <div class="hero-ring ring-2"></div>
+                    <div class="hero-ring ring-3"></div>
+                    <div class="floating-icons">
+                        <i class="fas fa-tree float-icon"></i>
+                        <i class="fas fa-leaf float-icon"></i>
+                        <i class="fas fa-seedling float-icon"></i>
+                        <i class="fas fa-globe float-icon"></i>
+                    </div>
+                    <svg viewBox="0 0 200 200" style="width: 100%; height: 100%;">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:var(--primary);stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:var(--secondary);stop-opacity:0.8" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#grad1)" stroke-width="0.5" opacity="0.3"/>
+                        <circle cx="100" cy="100" r="60" fill="none" stroke="url(#grad1)" stroke-width="0.5" opacity="0.5"/>
+                        <circle cx="100" cy="100" r="40" fill="none" stroke="url(#grad1)" stroke-width="1" opacity="0.8"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <h3 id="totalTrees">12,345</h3>
+                <p>Total Trees</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +12% this week
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3 id="totalTokens">123.4K</h3>
+                <p>Tokens Minted</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +8% this week
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 id="totalUsers">5,678</h3>
+                <p>Active Planters</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +24% this week
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3 id="totalCO2">247</h3>
+                <p>Tons CO₂ Offset</p>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up"></i> +15% this week
+                </div>
+            </div>
+        </div>
+
+        <!-- Plant Section -->
+        <div class="plant-section" id="plant">
+            <!-- Plant Form -->
+            <div class="glass-card plant-form">
+                <h2>
+                    <i class="fas fa-seedling" style="color: var(--primary);"></i>
+                    Plant a Tree
+                </h2>
+                
+                <!-- Balance Card -->
+                <div class="balance-card" id="userBalanceCard" style="display: none;">
+                    <div class="balance-info">
+                        <div class="balance-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 4px;">Your Balance</div>
+                            <div class="balance-amount">
+                                <span id="userBalance">0</span> GRN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="badges" id="userBadges">
+                        <span class="badge gold">🌟 Early Adopter</span>
+                    </div>
+                </div>
+                
+                <form id="plantTreeForm">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-tree"></i>
+                            Tree Species
+                        </label>
+                        <select id="treeSpecies" required>
+                            <option value="">Select species</option>
+                            <option value="Oak">🌳 Oak - High CO₂ absorption</option>
+                            <option value="Maple">🍁 Maple - Fast growing</option>
+                            <option value="Pine">🌲 Pine - Year-round green</option>
+                            <option value="Birch">🌿 Birch - Urban friendly</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-map-marker-alt"></i>
+                            Location
+                        </label>
+                        <input type="text" id="treeLocation" placeholder="City, Country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-satellite"></i>
+                            GPS Coordinates
+                        </label>
+                        <div class="input-group">
+                            <input type="text" id="gpsCoordinates" placeholder="Auto-detect" readonly>
+                            <button type="button" class="btn btn-outline" onclick="getLocation()">
+                                <i class="fas fa-location-dot"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-camera"></i>
+                            Photo Evidence
+                        </label>
+                        <div class="file-upload" onclick="document.getElementById('photo').click()">
+                            <input type="file" id="photo" accept="image/*" capture="environment" onchange="previewFile(this)" required>
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drop photo here or click to upload</p>
+                            <img class="preview-image" id="preview" alt="Preview">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-pen"></i>
+                            Notes (Optional)
+                        </label>
+                        <textarea id="notes" rows="3" placeholder="Tell us about your tree planting experience..."></textarea>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-glow" style="width: 100%;" onclick="submitPlanting()">
+                        <i class="fas fa-check"></i>
+                        Submit & Earn 10 GRN
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Leaderboard -->
+            <div class="glass-card leaderboard" id="leaderboard">
+                <div class="leaderboard-header">
+                    <h2>
+                        <i class="fas fa-trophy" style="color: gold;"></i>
+                        Top Planters
+                    </h2>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterLeaderboard('all', event)">All Time</button>
+                        <button class="filter-btn" onclick="filterLeaderboard('month', event)">Month</button>
+                        <button class="filter-btn" onclick="filterLeaderboard('week', event)">Week</button>
+                    </div>
+                </div>
+                
+                <div class="podium">
+                    <div class="podium-item">
+                        <div class="podium-avatar podium-2"></div>
+                        <div class="podium-rank">2</div>
+                        <div class="podium-name">EcoWarrior</div>
+                        <div class="podium-score">1,234 🌳</div>
+                    </div>
+                    <div class="podium-item">
+                        <div class="podium-avatar podium-1"></div>
+                        <div class="podium-rank">1</div>
+                        <i class="fas fa-crown crown"></i>
+                        <div class="podium-name">TreeHugger</div>
+                        <div class="podium-score">2,345 🌳</div>
+                    </div>
+                    <div class="podium-item">
+                        <div class="podium-avatar podium-3"></div>
+                        <div class="podium-rank">3</div>
+                        <div class="podium-name">GreenThumb</div>
+                        <div class="podium-score">987 🌳</div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Planter</th>
+                                <th>Trees</th>
+                                <th>Earned</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="rank-number">#4</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">F</div>
+                                        ForestFan
+                                    </div>
+                                </td>
+                                <td>856</td>
+                                <td style="color: var(--primary); font-weight: 600;">8,560 GRN</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-number">#5</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">N</div>
+                                        NatureLover
+                                    </div>
+                                </td>
+                                <td>743</td>
+                                <td style="color: var(--primary); font-weight: 600;">7,430 GRN</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-number">#6</span></td>
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">E</div>
+                                        EarthKeeper
+                                    </div>
+                                </td>
+                                <td>692</td>
+                                <td style="color: var(--primary); font-weight: 600;">6,920 GRN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="activity-feed" id="activity">
+            <h2>
+                <i class="fas fa-history"></i>
+                Live Activity
+            </h2>
+            
+            <div class="activity-grid" id="activityContainer">
+                <!-- sample items preserved -->
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-section">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <i class="fas fa-leaf"></i>
+                    <span>CarbonWallet</span>
+                </div>
+                <p style="color: var(--gray); line-height: 1.8; margin-bottom: 20px;">
+                    Making the world greener through blockchain technology. Every tree planted is verified, tracked, and rewarded.
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Platform</h4>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#plant">Plant Tree</a>
+                <a href="#leaderboard">Rankings</a>
+                <a href="#activity">Activity</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#">Documentation</a>
+                <a href="#">Whitepaper</a>
+                <a href="#">Smart Contract</a>
+                <a href="#">FAQ</a>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#">Terms of Service</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Contact</a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Carbon Wallet. Built with 💚 on BNB Chain.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- External JS (load in order) -->
+    <script src="js/wallet.js"></script>
+    <script src="js/contract.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
